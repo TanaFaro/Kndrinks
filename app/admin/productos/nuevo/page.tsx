@@ -133,10 +133,10 @@ export default async function NuevoProductoPage() {
   >
     <option value="">Sin imagen</option>
     <option value="/productos/balbomaspritty.jpg">Balbo / Maspritty JPG</option>
-    <option value="/productos/balbomaspritty.png">Balbo / Maspritty PNG</option>
+    <option value="/productos/balbo.png">Balbo PNG</option>
     <option value="/productos/cocacola.jfif">Coca-Cola</option>
     <option value="/productos/cocadescartable.jpg">Coca-Cola descartable</option>
-    <option value="/productos/Duconspeed.jfif">Combo Ducon Speed</option>
+    <option value="/productos/Duconspeed.jfif">Combo Du con Speed</option>
     <option value="/productos/DURenaissance.jfif">Du Renaissance</option>
     <option value="/productos/fernet750.jfif">Fernet 750</option>
     <option value="/productos/fernetmas2cocas.jfif">Fernet más 2 Cocas</option>
