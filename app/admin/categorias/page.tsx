@@ -2,7 +2,12 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { cambiarEstadoCategoria } from "./actions";
+import {
+  cambiarEstadoCategoria,
+  eliminarCategoria,
+} from "./actions";
+import BotonEliminarCategoria from "./BotonEliminarCategoria";
+
 export const instant = false;
 
 export default async function CategoriasPage() {
@@ -66,7 +71,7 @@ export default async function CategoriasPage() {
           </p>
         ) : (
           <div className="mt-10 overflow-x-auto rounded-2xl border border-white/10">
-            <table className="w-full min-w-[850px] text-left text-sm">
+            <table className="w-full min-w-[950px] text-left text-sm">
               <thead className="bg-[#1d1c24] text-zinc-400">
                 <tr>
                   <th className="px-5 py-4">Categoría</th>
@@ -128,6 +133,11 @@ export default async function CategoriasPage() {
                             {category.is_active ? "Desactivar" : "Activar"}
                           </button>
                         </form>
+
+                        <BotonEliminarCategoria
+                          categoryId={category.id}
+                          categoryName={category.name}
+                        />
                       </div>
                     </td>
                   </tr>

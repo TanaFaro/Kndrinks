@@ -126,7 +126,6 @@ export async function crearCategoria(formData: FormData) {
   }
 
   actualizarRutas();
-
   redirect("/admin/categorias");
 }
 
@@ -139,19 +138,11 @@ export async function actualizarCategoria(formData: FormData) {
   const name = String(formData.get("name") || "").trim();
   const description = String(formData.get("description") || "").trim();
 
-  if (
-    !Number.isInteger(categoryId) ||
-    categoryId <= 0 ||
-    !name
-  ) {
+  if (!Number.isInteger(categoryId) || categoryId <= 0 || !name) {
     throw new Error("Revisá los datos de la categoría.");
   }
 
-  const slug = await obtenerSlugDisponible(
-    supabase,
-    name,
-    categoryId
-  );
+  const slug = await obtenerSlugDisponible(supabase, name, categoryId);
 
   const { error } = await supabase
     .from("categories")
@@ -168,7 +159,6 @@ export async function actualizarCategoria(formData: FormData) {
   }
 
   actualizarRutas();
-
   redirect("/admin/categorias");
 }
 
@@ -195,6 +185,61 @@ export async function cambiarEstadoCategoria(formData: FormData) {
   }
 
   actualizarRutas();
-
   revalidatePath("/categorias/[slug]", "page");
+}
+
+// ELIMINAR CATEGORÍA
+
+export async function eliminarCategoria(formData: FormData) {
+  const supabase = await verificarAdmin();
+
+  const categoryId = Number(formData.get("category_id"));
+
+  if (!Number.isInteger(categoryId) || categoryId <= 0) {
+    throw new Error("Identificador de categoría inválido.");
+  }
+
+  // Verificar que no tenga productos asociados.
+  const { count, error: productsError } = await supabase
+    .from("products")
+    .select("id", { count: "exact", head: true })
+    .eq("category_id", categoryId);
+
+  if (productsError) {
+    console.error("ERROR AL VERIFICAR PRODUCTOS:", productsError);
+    throw new Error("No se pudo verificar si la categoría tiene productos.");
+  }
+
+  if ((count ?? 0) > 0) {
+    throw new Error(
+      "No se puede eliminar: esta categoría todavía tiene productos asociados."
+    );
+  }
+
+  // Eliminar y recuperar el ID para comprobar que realmente se borró.
+  const { data: eliminada, error } = await supabase
+    .from("categories")
+    .delete()
+    .eq("id", categoryId)
+    .select("id");
+
+  console.log("RESULTADO ELIMINACIÓN:", {
+    categoryId,
+    eliminada,
+    error,
+  });
+
+  if (error) {
+    console.error("ERROR AL ELIMINAR CATEGORÍA:", error);
+    throw new Error(error.message);
+  }
+
+  if (!eliminada || eliminada.length === 0) {
+    throw new Error(
+      "Supabase no eliminó ninguna categoría. Revisar permisos RLS."
+    );
+  }
+
+  actualizarRutas();
+  redirect("/admin/categorias");
 }
