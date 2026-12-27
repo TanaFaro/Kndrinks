@@ -132,32 +132,34 @@ export default async function NuevoProductoPage() {
     className="w-full rounded-xl border border-white/10 bg-[#101014] px-4 py-3 outline-none focus:border-violet-500"
   >
     <option value="">Sin imagen</option>
-    <option value="/productos/balbomaspritty.jpg">Balbo / Maspritty JPG</option>
-    <option value="/productos/balbo.png">Balbo PNG</option>
-    <option value="/productos/cocacola.jfif">Coca-Cola</option>
-    <option value="/productos/cocadescartable.jpg">Coca-Cola descartable</option>
-    <option value="/productos/Duconspeed.jfif">Combo Du con Speed</option>
-    <option value="/productos/DURenaissance.jfif">Du Renaissance</option>
-    <option value="/productos/fernet750.jfif">Fernet 750</option>
-    <option value="/productos/fernetmas2cocas.jfif">Fernet más 2 Cocas</option>
-    <option value="/productos/fernetmascocadescartable.jpg">Fernet más Coca descartable</option>
-    <option value="/productos/dosbrancamasdoscocas.webp">
+   
+<option value="/productos/balbomaspritty.jpg">Balbo / Maspritty JPG</option>
+<option value="/productos/balbo.png">Balbo PNG</option>
+<option value="/productos/cocacola.jpg">Coca-Cola</option>
+<option value="/productos/cocadescartable.jpg">Coca-Cola descartable</option>
+<option value="/productos/Duconspeed.jpg">Combo Du con Speed</option>
+<option value="/productos/DURenaissance.jpg">Du Renaissance</option>
+<option value="/productos/fernet750.jpg">Fernet 750</option>
+<option value="/productos/fernetmas2cocas.jpg">Fernet más 2 Cocas</option>
+<option value="/productos/fernetmascocadescartable.jpg">Fernet más Coca descartable</option>
+<option value="/productos/dosbrancamasdoscocas.webp">
   2 Branca + 2 Coca 2,25 L
 </option>
-    <option value="/productos/Gancia.jfif">Gancia</option>
-    <option value="/productos/ganciamassprite.jpeg">Gancia más Sprite</option>
-    <option value="/productos/Sprite.webp">Sprite 2,25 litros</option>
-    <option value="/productos/prittyde3lts.webp">Prity 3 litros</option>
-    <option value="/productos/prittyde2250lt.jpg">Pritty 2,25 litros</option>
-    <option value="/productos/skyy.png">Skyy</option>
-    <option value="/productos/skyymasspeed.jfif">Skyy más Speed</option>
-    <option value="/productos/Smirnoffsolo.jpeg">Smirnoff</option>
-    <option value="/productos/speedxl1.jfif">Speed XL</option>
-    <option value="/productos/vinotoro.jfif">Vino Toro</option>
-    <option value="/productos/vinotoromaspritty.jpg">Vino Toro más Maspritty</option>
-    <option value="/productos/Smirnoffmas2speed.png">
+<option value="/productos/Gancia.jpg">Gancia</option>
+<option value="/productos/ganciamassprite.jpeg">Gancia más Sprite</option>
+<option value="/productos/Sprite.webp">Sprite 2,25 litros</option>
+<option value="/productos/prittyde3lts.webp">Prity 3 litros</option>
+<option value="/productos/prittyde2250lt.jpg">Pritty 2,25 litros</option>
+<option value="/productos/skyy.png">Skyy</option>
+<option value="/productos/skyymasspeed.jpg">Skyy más Speed</option>
+<option value="/productos/Smirnoffsolo.jpeg">Smirnoff</option>
+<option value="/productos/speedxl1.jpg">Speed XL</option>
+<option value="/productos/vinotoro.jpg">Vino Toro</option>
+<option value="/productos/vinotoromaspritty.jpg">Vino Toro más Maspritty</option>
+<option value="/productos/Smirnoffmas2speed.png">
   Smirnoff más 2 Speed XL
 </option>
+
   </select>
 </div>
 
